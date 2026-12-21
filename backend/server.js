@@ -8,6 +8,9 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/auth", require("./routes/auth"));
+app.use("/api/business", require("./routes/business"));
+app.use("/api/customers", require("./routes/customers"));
+app.use("/api/products", require("./routes/products"));
 
 app.get("/", (req, res) => res.send("API running"));
 
