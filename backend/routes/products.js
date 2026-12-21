@@ -1,6 +1,7 @@
 const express = require("express");
-const Product = require("../models/product");
+const Product = require("../models/Product");
 const auth = require("../middleware/auth");
+const role = require("../middleware/role");
 
 const router = express.Router();
 
@@ -46,8 +47,8 @@ router.put("/:id", auth, async (req, res) => {
   }
 });
 
-// Delete product
-router.delete("/:id", auth, async (req, res) => {
+// Delete product (admin only)
+router.delete("/:id", auth, role("admin"), async (req, res) => {
   try {
     const product = await Product.findOneAndDelete({
       _id: req.params.id,
