@@ -16,12 +16,13 @@ router.post("/signup", async (req, res) => {
   try {
     const { name, email, password } = req.body;
     if (!name || !email || !password)
-      return res.status(400).json({ message: "Saari fields zaroori hain" });
+      return res.status(400).json({ message: "All fields are required" });
 
     const exists = await User.findOne({ email });
-    if (exists) return res.status(400).json({ message: "Email pehle se registered hai" });
+    if (exists)
+      return res.status(400).json({ message: "Email is already registered" });
 
-    // Pehla user admin banega, baaki staff
+    // First user becomes admin, everyone else is staff
     const isFirst = (await User.countDocuments()) === 0;
     const hashed = await bcrypt.hash(password, 10);
 
@@ -46,10 +47,12 @@ router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email });
-    if (!user) return res.status(400).json({ message: "Email ya password galat hai" });
+    if (!user)
+      return res.status(400).json({ message: "Invalid email or password" });
 
     const ok = await bcrypt.compare(password, user.password);
-    if (!ok) return res.status(400).json({ message: "Email ya password galat hai" });
+    if (!ok)
+      return res.status(400).json({ message: "Invalid email or password" });
 
     res.json({
       token: makeToken(user),
@@ -60,7 +63,7 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// Protected route (token check karne ke liye)
+// Get logged-in user (protected route)
 router.get("/me", auth, async (req, res) => {
   const user = await User.findById(req.user.id).select("-password");
   res.json(user);
