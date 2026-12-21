@@ -1,0 +1,10 @@
+$kind: http-request
+name: ""
+url: http://localhost:5000/api/business
+method: PUT
+headers:
+  Authorization: Bearer
+body:
+  type: json
+  content: '{ "name": "Sharma Traders", "gstin": "06ABCDE1234F1Z5", "address": "Rewari, Haryana", "state": "Haryana", "phone": "9999999999" }'
+order: 1000
