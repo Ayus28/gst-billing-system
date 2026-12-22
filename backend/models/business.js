@@ -8,6 +8,7 @@ const businessSchema = new mongoose.Schema(
     address: { type: String, trim: true },
     state: { type: String, required: true, trim: true },
     phone: { type: String, trim: true },
+    upiId: { type: String, trim: true },
   },
   { timestamps: true }
 );

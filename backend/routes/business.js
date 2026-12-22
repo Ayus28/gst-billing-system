@@ -13,13 +13,13 @@ router.get("/", auth, async (req, res) => {
 // Create or update business profile
 router.put("/", auth, async (req, res) => {
   try {
-    const { name, gstin, address, state, phone } = req.body;
+    const { name, gstin, address, state, phone, upiId } = req.body;
     if (!name || !state)
       return res.status(400).json({ message: "Name and state are required" });
 
     const business = await Business.findOneAndUpdate(
       { owner: req.user.id },
-      { name, gstin, address, state, phone },
+      { name, gstin, address, state, phone, upiId },
       { new: true, upsert: true, runValidators: true }
     );
     res.json(business);
