@@ -14,6 +14,8 @@ app.use("/api/products", require("./routes/products"));
 app.use("/api/invoices", require("./routes/invoices"));
 app.use("/api/suppliers", require("./routes/suppliers"));
 app.use("/api/purchases", require("./routes/purchases"));
+app.use("/api/payments", require("./routes/payments"));
+app.use("/api/dashboard", require("./routes/dashboard"));
 
 app.get("/", (req, res) => res.send("API running"));
 
