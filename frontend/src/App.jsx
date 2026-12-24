@@ -7,6 +7,7 @@ import Products from "./pages/Products";
 import Customers from "./pages/Customers";
 import Invoices from "./pages/Invoices";
 import Settings from "./pages/Settings";
+import Reports from "./pages/Reports";
 import ComingSoon from "./pages/ComingSoon";
 
 function Protected({ children }) {
@@ -30,7 +31,7 @@ export default function App() {
         <Route path="/invoices" element={<Invoices />} />
         <Route path="/products" element={<Products />} />
         <Route path="/customers" element={<Customers />} />
-        <Route path="/reports" element={<ComingSoon title="Reports" />} />
+        <Route path="/reports" element={<Reports />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

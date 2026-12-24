@@ -157,3 +157,5 @@
 .line-warn { grid-column: 1 / -1; color: #b91c1c; font-size: 12px; margin-top: -4px; }
 .totals-box { background: #f9fafb; border-radius: 10px; padding: 12px 14px; margin: 16px 0; }
 .form-ok { background: #d1fae5; color: #047857; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.head-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.month-input { margin: 0; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; background: #fff; width: auto; }
