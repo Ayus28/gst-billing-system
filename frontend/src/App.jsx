@@ -3,7 +3,11 @@ import { useAuth } from "./context/AuthContext";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
-import ComingSoon from "./pages/comingsoon";
+import Products from "./pages/Products";
+import Customers from "./pages/Customers";
+import Invoices from "./pages/Invoices";
+import Settings from "./pages/Settings";
+import ComingSoon from "./pages/ComingSoon";
 
 function Protected({ children }) {
   const { user } = useAuth();
@@ -23,10 +27,11 @@ export default function App() {
         }
       >
         <Route path="/" element={<Dashboard />} />
-        <Route path="/invoices" element={<ComingSoon title="Invoices" />} />
-        <Route path="/products" element={<ComingSoon title="Products" />} />
-        <Route path="/customers" element={<ComingSoon title="Customers" />} />
+        <Route path="/invoices" element={<Invoices />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/customers" element={<Customers />} />
         <Route path="/reports" element={<ComingSoon title="Reports" />} />
+        <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
