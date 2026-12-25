@@ -8,7 +8,7 @@ import Customers from "./pages/Customers";
 import Invoices from "./pages/Invoices";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
-import Staff from "./pages/Staff";
+import Profile from "./pages/profile";
 
 function Protected({ children }) {
   const { user } = useAuth();
@@ -32,8 +32,8 @@ export default function App() {
         <Route path="/products" element={<Products />} />
         <Route path="/customers" element={<Customers />} />
         <Route path="/reports" element={<Reports />} />
-        <Route path="/staff" element={<Staff />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

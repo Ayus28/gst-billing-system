@@ -159,3 +159,9 @@
 .form-ok { background: #d1fae5; color: #047857; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
 .head-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .month-input { margin: 0; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; background: #fff; width: auto; }
+.profile-card { display: flex; gap: 18px; align-items: center; }
+.avatar.big { width: 64px; height: 64px; font-size: 26px; background: #2563eb; }
+.profile-name { font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+a.sidebar-user { text-decoration: none; }
+.user-link { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; text-decoration: none; border-radius: 8px; padding: 4px; }
+.user-link:hover { background: #1e293b; }

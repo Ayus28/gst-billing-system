@@ -9,7 +9,6 @@ import {
   LogOut,
   Menu,
   Settings as SettingsIcon,
-  UserCog,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import "../styles/app.css";
@@ -20,7 +19,6 @@ const links = [
   { to: "/products", label: "Products", icon: Package },
   { to: "/customers", label: "Customers", icon: Users },
   { to: "/reports", label: "Reports", icon: BarChart3 },
-  { to: "/staff", label: "Staff", icon: UserCog, adminOnly: true },
   { to: "/settings", label: "Settings", icon: SettingsIcon },
 ];
 
@@ -37,28 +35,28 @@ export default function Layout() {
         </div>
 
         <nav className="app-nav">
-          {links
-            .filter((l) => !l.adminOnly || user?.role === "admin")
-            .map(({ to, label, icon: Icon }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={to === "/"}
-                className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
-                onClick={() => setOpen(false)}
-              >
-                <Icon size={18} />
-                {label}
-              </NavLink>
-            ))}
+          {links.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === "/"}
+              className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+              onClick={() => setOpen(false)}
+            >
+              <Icon size={18} />
+              {label}
+            </NavLink>
+          ))}
         </nav>
 
         <div className="sidebar-user">
-          <div className="avatar">{user?.name?.[0]?.toUpperCase() || "U"}</div>
-          <div className="user-info">
-            <div className="user-name">{user?.name}</div>
-            <div className="user-role">{user?.role}</div>
-          </div>
+          <NavLink to="/profile" className="user-link" onClick={() => setOpen(false)}>
+            <div className="avatar">{user?.name?.[0]?.toUpperCase() || "U"}</div>
+            <div className="user-info">
+              <div className="user-name">{user?.name}</div>
+              <div className="user-role">{user?.role}</div>
+            </div>
+          </NavLink>
           <button className="icon-btn" onClick={logout} title="Logout">
             <LogOut size={18} />
           </button>
