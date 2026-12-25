@@ -4,6 +4,7 @@ const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
 const User = require("../models/User");
 const auth = require("../middleware/auth");
+const user = await User.findById(req.user.id).select("-password");
 
 const router = express.Router();
 
@@ -75,7 +76,7 @@ router.post("/login", async (req, res) => {
 
 // Logged-in user
 router.get("/me", auth, async (req, res) => {
-  const user = await User.findById(req.tenant).select("-password");
+  const user = await User.findById(req.user.id).select("-password");
   res.json(user);
 });
 
