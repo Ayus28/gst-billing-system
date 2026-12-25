@@ -25,11 +25,11 @@ router.post("/", auth, async (req, res) => {
     if (!customerId || !Array.isArray(items) || items.length === 0)
       return res.status(400).json({ message: "Customer and items are required" });
 
-    const business = await Business.findOne({ owner: req.user.id });
+    const business = await Business.findOne({ owner: req.tenant });
     if (!business)
       return res.status(400).json({ message: "Create your business profile first" });
 
-    const customer = await Customer.findOne({ _id: customerId, owner: req.user.id });
+    const customer = await Customer.findOne({ _id: customerId, owner: req.tenant });
     if (!customer) return res.status(404).json({ message: "Customer not found" });
 
     // CGST + SGST for same state, IGST for different state
@@ -44,7 +44,7 @@ router.post("/", auth, async (req, res) => {
       if (discount < 0 || discount > 100)
         return res.status(400).json({ message: "Discount must be between 0 and 100" });
 
-      const product = await Product.findOne({ _id: item.productId, owner: req.user.id });
+      const product = await Product.findOne({ _id: item.productId, owner: req.tenant });
       if (!product)
         return res.status(404).json({ message: "Product not found: " + item.productId });
       if (product.stock < qty)
@@ -93,8 +93,8 @@ router.post("/", auth, async (req, res) => {
       paid === 0 ? "pending" : paid >= grandTotal ? "paid" : "partial";
 
     const invoice = await Invoice.create({
-      owner: req.user.id,
-      invoiceNumber: await nextInvoiceNumber(req.user.id),
+      owner: req.tenant,
+      invoiceNumber: await nextInvoiceNumber(req.tenant),
       customer: customer._id,
       customerName: customer.name,
       customerGstin: customer.gstin,
@@ -124,7 +124,7 @@ router.post("/", auth, async (req, res) => {
 
 // List invoices (optional: ?status=pending)
 router.get("/", auth, async (req, res) => {
-  const filter = { owner: req.user.id };
+  const filter = { owner: req.tenant };
   if (req.query.status) filter.paymentStatus = req.query.status;
   const invoices = await Invoice.find(filter).sort({ createdAt: -1 });
   res.json(invoices);
@@ -133,7 +133,7 @@ router.get("/", auth, async (req, res) => {
 // Get one invoice
 router.get("/:id", auth, async (req, res) => {
   try {
-    const invoice = await Invoice.findOne({ _id: req.params.id, owner: req.user.id });
+    const invoice = await Invoice.findOne({ _id: req.params.id, owner: req.tenant });
     if (!invoice) return res.status(404).json({ message: "Invoice not found" });
     res.json(invoice);
   } catch (err) {

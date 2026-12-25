@@ -6,7 +6,7 @@ const router = express.Router();
 
 // Get all customers (optional search: ?search=name)
 router.get("/", auth, async (req, res) => {
-  const filter = { owner: req.user.id };
+  const filter = { owner: req.tenant };
   if (req.query.search)
     filter.name = { $regex: req.query.search, $options: "i" };
   const customers = await Customer.find(filter).sort({ createdAt: -1 });
@@ -19,7 +19,7 @@ router.post("/", auth, async (req, res) => {
     const { name, state } = req.body;
     if (!name || !state)
       return res.status(400).json({ message: "Name and state are required" });
-    const customer = await Customer.create({ ...req.body, owner: req.user.id });
+    const customer = await Customer.create({ ...req.body, owner: req.tenant });
     res.status(201).json(customer);
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -30,7 +30,7 @@ router.post("/", auth, async (req, res) => {
 router.put("/:id", auth, async (req, res) => {
   try {
     const customer = await Customer.findOneAndUpdate(
-      { _id: req.params.id, owner: req.user.id },
+      { _id: req.params.id, owner: req.tenant },
       req.body,
       { new: true, runValidators: true }
     );
@@ -47,7 +47,7 @@ router.delete("/:id", auth, async (req, res) => {
   try {
     const customer = await Customer.findOneAndDelete({
       _id: req.params.id,
-      owner: req.user.id,
+      owner: req.tenant,
     });
     if (!customer)
       return res.status(404).json({ message: "Customer not found" });

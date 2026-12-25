@@ -7,7 +7,7 @@ const router = express.Router();
 
 // Get all suppliers (optional search: ?search=name)
 router.get("/", auth, async (req, res) => {
-  const filter = { owner: req.user.id };
+  const filter = { owner: req.tenant };
   if (req.query.search)
     filter.name = { $regex: req.query.search, $options: "i" };
   const suppliers = await Supplier.find(filter).sort({ createdAt: -1 });
@@ -19,7 +19,7 @@ router.post("/", auth, async (req, res) => {
   try {
     if (!req.body.name)
       return res.status(400).json({ message: "Name is required" });
-    const supplier = await Supplier.create({ ...req.body, owner: req.user.id });
+    const supplier = await Supplier.create({ ...req.body, owner: req.tenant });
     res.status(201).json(supplier);
   } catch (err) {
     res.status(400).json({ message: err.message });
@@ -30,7 +30,7 @@ router.post("/", auth, async (req, res) => {
 router.put("/:id", auth, async (req, res) => {
   try {
     const supplier = await Supplier.findOneAndUpdate(
-      { _id: req.params.id, owner: req.user.id },
+      { _id: req.params.id, owner: req.tenant },
       req.body,
       { new: true, runValidators: true }
     );
@@ -46,7 +46,7 @@ router.delete("/:id", auth, role("admin"), async (req, res) => {
   try {
     const supplier = await Supplier.findOneAndDelete({
       _id: req.params.id,
-      owner: req.user.id,
+      owner: req.tenant,
     });
     if (!supplier) return res.status(404).json({ message: "Supplier not found" });
     res.json({ message: "Supplier deleted" });

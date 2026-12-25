@@ -24,7 +24,7 @@ const getRange = (month) => {
 router.get("/sales", auth, async (req, res) => {
   try {
     const { from, to } = getRange(req.query.month);
-    const owner = new mongoose.Types.ObjectId(req.user.id);
+    const owner = new mongoose.Types.ObjectId(req.tenant);
 
     const daily = await Invoice.aggregate([
       { $match: { owner, date: { $gte: from, $lt: to } } },
@@ -73,7 +73,7 @@ router.get("/sales", auth, async (req, res) => {
 router.get("/gst", auth, async (req, res) => {
   try {
     const { from, to } = getRange(req.query.month);
-    const owner = new mongoose.Types.ObjectId(req.user.id);
+    const owner = new mongoose.Types.ObjectId(req.tenant);
 
     const byRate = await Invoice.aggregate([
       { $match: { owner, date: { $gte: from, $lt: to } } },
@@ -122,7 +122,7 @@ router.get("/export", auth, async (req, res) => {
   try {
     const { from, to } = getRange(req.query.month);
     const invoices = await Invoice.find({
-      owner: req.user.id,
+      owner: req.tenant,
       date: { $gte: from, $lt: to },
     }).sort({ date: 1 });
 

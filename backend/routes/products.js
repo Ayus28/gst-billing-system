@@ -7,7 +7,7 @@ const router = express.Router();
 
 // Get all products (optional: ?search=name, ?lowStock=true)
 router.get("/", auth, async (req, res) => {
-  const filter = { owner: req.user.id };
+  const filter = { owner: req.tenant };
   if (req.query.search)
     filter.name = { $regex: req.query.search, $options: "i" };
 
@@ -25,7 +25,7 @@ router.post("/", auth, async (req, res) => {
     const { name, price } = req.body;
     if (!name || price === undefined)
       return res.status(400).json({ message: "Name and price are required" });
-    const product = await Product.create({ ...req.body, owner: req.user.id });
+    const product = await Product.create({ ...req.body, owner: req.tenant });
     res.status(201).json(product);
   } catch (err) {
     res.status(400).json({ message: err.message });
@@ -36,7 +36,7 @@ router.post("/", auth, async (req, res) => {
 router.put("/:id", auth, async (req, res) => {
   try {
     const product = await Product.findOneAndUpdate(
-      { _id: req.params.id, owner: req.user.id },
+      { _id: req.params.id, owner: req.tenant },
       req.body,
       { new: true, runValidators: true }
     );
@@ -52,7 +52,7 @@ router.delete("/:id", auth, role("admin"), async (req, res) => {
   try {
     const product = await Product.findOneAndDelete({
       _id: req.params.id,
-      owner: req.user.id,
+      owner: req.tenant,
     });
     if (!product) return res.status(404).json({ message: "Product not found" });
     res.json({ message: "Product deleted" });

@@ -11,7 +11,7 @@ const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 
 router.get("/", auth, async (req, res) => {
   try {
-    const owner = new mongoose.Types.ObjectId(req.user.id);
+    const owner = new mongoose.Types.ObjectId(req.tenant);
 
     const startOfDay = new Date();
     startOfDay.setHours(0, 0, 0, 0);
@@ -55,11 +55,11 @@ router.get("/", auth, async (req, res) => {
         salesSince(startOfDay),
         salesSince(startOfMonth),
         Product.countDocuments({
-          owner: req.user.id,
+          owner: req.tenant,
           $expr: { $lte: ["$stock", "$lowStockLimit"] },
         }),
-        Product.countDocuments({ owner: req.user.id }),
-        Customer.countDocuments({ owner: req.user.id }),
+        Product.countDocuments({ owner: req.tenant }),
+        Customer.countDocuments({ owner: req.tenant }),
       ]);
 
     res.json({

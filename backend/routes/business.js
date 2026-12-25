@@ -6,7 +6,7 @@ const router = express.Router();
 
 // Get business profile
 router.get("/", auth, async (req, res) => {
-  const business = await Business.findOne({ owner: req.user.id });
+  const business = await Business.findOne({ owner: req.tenant });
   res.json(business);
 });
 
@@ -18,7 +18,7 @@ router.put("/", auth, async (req, res) => {
       return res.status(400).json({ message: "Name and state are required" });
 
     const business = await Business.findOneAndUpdate(
-      { owner: req.user.id },
+      { owner: req.tenant },
       { name, gstin, address, state, phone, upiId },
       { new: true, upsert: true, runValidators: true }
     );

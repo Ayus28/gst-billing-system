@@ -6,7 +6,11 @@ module.exports = (req, res, next) => {
     return res.status(401).json({ message: "No token provided" });
 
   try {
-    req.user = jwt.verify(header.split(" ")[1], process.env.JWT_SECRET);
+    const decoded = jwt.verify(header.split(" ")[1], process.env.JWT_SECRET);
+    if (!decoded.tenant)
+      return res.status(401).json({ message: "Session expired, please login again" });
+    req.user = decoded;
+    req.tenant = decoded.tenant; // business id used to filter all data
     next();
   } catch {
     res.status(401).json({ message: "Token is invalid or expired" });

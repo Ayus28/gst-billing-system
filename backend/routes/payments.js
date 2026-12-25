@@ -17,7 +17,7 @@ router.post("/", auth, async (req, res) => {
     if (!invoiceId || !amount || amount <= 0)
       return res.status(400).json({ message: "Invoice and a valid amount are required" });
 
-    const invoice = await Invoice.findOne({ _id: invoiceId, owner: req.user.id });
+    const invoice = await Invoice.findOne({ _id: invoiceId, owner: req.tenant });
     if (!invoice) return res.status(404).json({ message: "Invoice not found" });
 
     const balance = round2(invoice.grandTotal - invoice.paidAmount);
@@ -27,7 +27,7 @@ router.post("/", auth, async (req, res) => {
       return res.status(400).json({ message: `Amount exceeds balance due (${balance})` });
 
     const payment = await Payment.create({
-      owner: req.user.id,
+      owner: req.tenant,
       invoice: invoice._id,
       invoiceNumber: invoice.invoiceNumber,
       customerName: invoice.customerName,
@@ -58,7 +58,7 @@ router.post("/", auth, async (req, res) => {
 
 // List payments (optional: ?invoiceId=...)
 router.get("/", auth, async (req, res) => {
-  const filter = { owner: req.user.id };
+  const filter = { owner: req.tenant };
   if (req.query.invoiceId) filter.invoice = req.query.invoiceId;
   const payments = await Payment.find(filter).sort({ createdAt: -1 });
   res.json(payments);

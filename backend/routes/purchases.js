@@ -16,7 +16,7 @@ router.post("/", auth, async (req, res) => {
     if (!supplierId || !Array.isArray(items) || items.length === 0)
       return res.status(400).json({ message: "Supplier and items are required" });
 
-    const supplier = await Supplier.findOne({ _id: supplierId, owner: req.user.id });
+    const supplier = await Supplier.findOne({ _id: supplierId, owner: req.tenant });
     if (!supplier) return res.status(404).json({ message: "Supplier not found" });
 
     const lines = [];
@@ -28,7 +28,7 @@ router.post("/", auth, async (req, res) => {
           .status(400)
           .json({ message: "Each item needs productId, qty and costPrice" });
 
-      const product = await Product.findOne({ _id: item.productId, owner: req.user.id });
+      const product = await Product.findOne({ _id: item.productId, owner: req.tenant });
       if (!product)
         return res.status(404).json({ message: "Product not found: " + item.productId });
 
@@ -49,7 +49,7 @@ router.post("/", auth, async (req, res) => {
       paid === 0 ? "pending" : paid >= totalAmount ? "paid" : "partial";
 
     const purchase = await Purchase.create({
-      owner: req.user.id,
+      owner: req.tenant,
       supplier: supplier._id,
       supplierName: supplier.name,
       billNumber,
@@ -71,7 +71,7 @@ router.post("/", auth, async (req, res) => {
 
 // List purchases (optional: ?status=pending)
 router.get("/", auth, async (req, res) => {
-  const filter = { owner: req.user.id };
+  const filter = { owner: req.tenant };
   if (req.query.status) filter.paymentStatus = req.query.status;
   const purchases = await Purchase.find(filter).sort({ createdAt: -1 });
   res.json(purchases);
@@ -80,7 +80,7 @@ router.get("/", auth, async (req, res) => {
 // Get one purchase
 router.get("/:id", auth, async (req, res) => {
   try {
-    const purchase = await Purchase.findOne({ _id: req.params.id, owner: req.user.id });
+    const purchase = await Purchase.findOne({ _id: req.params.id, owner: req.tenant });
     if (!purchase) return res.status(404).json({ message: "Purchase not found" });
     res.json(purchase);
   } catch (err) {
