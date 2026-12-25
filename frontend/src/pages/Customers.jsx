@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Plus, Search, Pencil, Trash2 } from "lucide-react";
 import api from "../api";
-import Modal from "../components/modal";
+import Modal from "../components/Modal";
 import { STATES } from "../constants/states";
 
 const emptyForm = { name: "", phone: "", email: "", gstin: "", address: "", state: "Haryana" };
