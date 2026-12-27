@@ -15,8 +15,8 @@ export function AuthProvider({ children }) {
     setUser(data.user);
   };
 
-  const login = async (email, password) => {
-    const { data } = await api.post("/auth/login", { email, password });
+  const login = async (email, password, as) => {
+    const { data } = await api.post("/auth/login", { email, password, as });
     saveSession(data);
   };
 

@@ -5,23 +5,9 @@ body {
   background: #f4f6fa;
   color: #1a1a2e;
 }
-.container { max-width: 1000px; margin: 0 auto; padding: 20px; }
-.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.topbar .muted { margin-right: 12px; }
-.card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 16px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 16px; }
-.stat .value { font-size: 26px; font-weight: 700; margin: 6px 0; }
-.muted { color: #6b7280; font-size: 14px; }
-.error { background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 6px; margin: 10px 0; }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; }
 input { width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px; }
 button { background: #2563eb; color: #fff; border: 0; padding: 10px 16px; border-radius: 6px; font-size: 15px; cursor: pointer; width: 100%; margin-top: 8px; }
 button:disabled { opacity: .6; }
-button.small { width: auto; margin: 0; padding: 6px 12px; }
-.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
-.auth-card { width: 100%; max-width: 380px; }
-.switch { text-align: center; cursor: pointer; margin-top: 14px; }
 
 /* ---------- Login page ---------- */
 .login-wrap { min-height: 100vh; display: flex; }
@@ -82,6 +68,11 @@ button.small { width: auto; margin: 0; padding: 6px 12px; }
   animation: spin .7s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Admin / Staff tabs */
+.profile-tabs { display: flex; background: #f3f4f6; border-radius: 10px; padding: 4px; margin-bottom: 22px; }
+.profile-tabs button { flex: 1; margin: 0; width: auto; padding: 10px; background: transparent; color: #6b7280; font-weight: 600; border-radius: 8px; }
+.profile-tabs button.active { background: #fff; color: #2563eb; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 
 @media (max-width: 800px) {
   .login-wrap { flex-direction: column; }

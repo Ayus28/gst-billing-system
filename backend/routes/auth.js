@@ -4,7 +4,6 @@ const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
 const User = require("../models/User");
 const auth = require("../middleware/auth");
-const user = await User.findById(req.user.id).select("-password");
 
 const router = express.Router();
 
@@ -56,10 +55,10 @@ router.post("/signup", async (req, res) => {
   }
 });
 
-// Login
+// Login (as: "admin" or "staff")
 router.post("/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password, as } = req.body;
     const user = await User.findOne({ email });
     if (!user)
       return res.status(400).json({ message: "Invalid email or password" });
@@ -67,6 +66,15 @@ router.post("/login", async (req, res) => {
     const ok = await bcrypt.compare(password, user.password);
     if (!ok)
       return res.status(400).json({ message: "Invalid email or password" });
+
+    if (as === "admin" && user.role !== "admin")
+      return res
+        .status(403)
+        .json({ message: "This is a staff account. Please use Staff login." });
+    if (as === "staff" && user.role === "admin")
+      return res
+        .status(403)
+        .json({ message: "This is an admin account. Please use Admin login." });
 
     res.json({ token: makeToken(user), user: publicUser(user) });
   } catch (err) {
@@ -78,6 +86,28 @@ router.post("/login", async (req, res) => {
 router.get("/me", auth, async (req, res) => {
   const user = await User.findById(req.user.id).select("-password");
   res.json(user);
+});
+
+// Change password
+router.put("/password", auth, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    if (!currentPassword || !newPassword)
+      return res.status(400).json({ message: "Both passwords are required" });
+    if (newPassword.length < 6)
+      return res.status(400).json({ message: "New password must be at least 6 characters" });
+
+    const user = await User.findById(req.user.id);
+    const ok = await bcrypt.compare(currentPassword, user.password);
+    if (!ok)
+      return res.status(400).json({ message: "Current password is wrong" });
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    await user.save();
+    res.json({ message: "Password updated" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 });
 
 module.exports = router;
