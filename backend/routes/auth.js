@@ -12,7 +12,7 @@ const makeToken = (user) =>
     {
       id: user._id,
       role: user.role,
-      tenant: user.tenant || user._id, // old users fall back to their own id
+      tenant: user.tenant || user._id,
     },
     process.env.JWT_SECRET,
     { expiresIn: "7d" }
