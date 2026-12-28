@@ -7,11 +7,7 @@ const productSchema = new mongoose.Schema(
     hsnCode: { type: String, trim: true },
     unit: { type: String, default: "pcs", trim: true },
     price: { type: Number, required: true, min: 0 },
-    gstRate: {
-      type: Number,
-      enum: [0, 5, 12, 18, 28],
-      default: 18,
-    },
+    gstRate: { type: Number, min: 0, max: 100, default: 18 },
     stock: { type: Number, default: 0, min: 0 },
     lowStockLimit: { type: Number, default: 5, min: 0 },
   },

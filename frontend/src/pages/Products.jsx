@@ -22,6 +22,7 @@ export default function Products() {
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(null); // { id, form }
   const [error, setError] = useState("");
+  const [hsnNote, setHsnNote] = useState("");
   const [saving, setSaving] = useState(false);
 
   const load = () =>
@@ -37,10 +38,13 @@ export default function Products() {
 
   const openAdd = () => {
     setError("");
+    setHsnNote("");
     setModal({ id: null, form: emptyForm });
   };
+
   const openEdit = (p) => {
     setError("");
+    setHsnNote("");
     setModal({
       id: p._id,
       form: {
@@ -57,6 +61,22 @@ export default function Products() {
 
   const setField = (e) =>
     setModal({ ...modal, form: { ...modal.form, [e.target.name]: e.target.value } });
+
+  // Auto-fill GST rate from the HSN master table
+  const lookupHsn = async () => {
+    const code = modal.form.hsnCode;
+    setHsnNote("");
+    if (!code || code.replace(/\D/g, "").length < 4) return;
+    try {
+      const { data } = await api.get(`/hsn/lookup/${code}`);
+      setModal((m) => ({ ...m, form: { ...m.form, gstRate: data.gstRate } }));
+      setHsnNote(
+        `Auto-filled ${data.gstRate}% (${data.description || data.code}). Verify on the official portal.`
+      );
+    } catch {
+      setHsnNote("Rate not found for this HSN. Enter it manually.");
+    }
+  };
 
   const save = async (e) => {
     e.preventDefault();
@@ -168,7 +188,13 @@ export default function Products() {
             </label>
             <label>
               HSN code
-              <input name="hsnCode" value={modal.form.hsnCode} onChange={setField} />
+              <input
+                name="hsnCode"
+                value={modal.form.hsnCode}
+                onChange={setField}
+                onBlur={lookupHsn}
+              />
+              {hsnNote && <span className="d-muted small">{hsnNote}</span>}
             </label>
             <label>
               Unit
@@ -179,12 +205,8 @@ export default function Products() {
               <input name="price" type="number" min="0" step="0.01" value={modal.form.price} onChange={setField} required />
             </label>
             <label>
-              GST rate
-              <select name="gstRate" value={modal.form.gstRate} onChange={setField}>
-                {[0, 5, 12, 18, 28].map((r) => (
-                  <option key={r} value={r}>{r}%</option>
-                ))}
-              </select>
+              GST rate (%)
+              <input name="gstRate" type="number" min="0" max="100" step="0.01" value={modal.form.gstRate} onChange={setField} required />
             </label>
             <label>
               Stock
