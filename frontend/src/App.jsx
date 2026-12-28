@@ -8,7 +8,7 @@ import Customers from "./pages/Customers";
 import Invoices from "./pages/Invoices";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
-import Profile from "./pages/profile";
+import Profile from "./pages/Profile";
 
 function Protected({ children }) {
   const { user } = useAuth();
